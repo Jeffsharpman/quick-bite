@@ -1,0 +1,64 @@
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  z-index: 9999;
+  padding: 0.5rem;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-around;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  width: 100%;
+  justify-content: space-around;
+  gap: 0.5rem;
+}
+
+.nav-item {
+  flex: 1;
+  text-align: center;
+  padding: 0.75rem 0;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+}
+
+.nav-item a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: hsl(var(--foreground));
+  font-size: 0.875rem;
+}
+
+.nav-item i {
+  font-size: 1.5rem;
+}
+
+.nav-item.active,
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: hsl(var(--accent));
+}
+
+.nav-item.active a,
+.nav-item:hover a {
+  color: hsl(var(--accent));
+}
+
+.bottom-nav .nav-item.active a {
+  color: hsl(var(--accent));
+}
+
+.bottom-nav .nav-item.active {
+  background: hsl(var(--glass-bg));
+  border-radius: var(--radius);
+}

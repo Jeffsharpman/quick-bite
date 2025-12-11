@@ -1,0 +1,211 @@
+/* ========================================
+   LEFT SIDEBAR – RESTAURANT DASHBOARD
+   ======================================== */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background: hsla(var(--glass-bg), 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid hsla(var(--border), 0.4);
+  z-index: 9998;
+  padding: 1.5rem 0;
+  overflow-y: auto;
+  transition: width 0.4s ease;
+  box-shadow: var(--shadow-card);
+}
+
+.sidebar.collapsed {
+  width: 70px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: hsl(var(--accent));
+}
+
+.sidebar-logo .logo-icon {
+  font-size: 2rem;
+}
+
+.sidebar-toggle {
+  background: none;
+  border: none;
+  color: hsl(var(--accent));
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.sidebar-toggle:hover {
+  background: hsla(var(--accent), 0.2);
+}
+
+/* Sidebar Nav */
+.sidebar-nav {
+  list-style: none;
+}
+
+.sidebar-nav li {
+  margin-bottom: 0.5rem;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.5rem;
+  color: hsl(var(--foreground));
+  text-decoration: none;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin-right: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.sidebar-nav a i {
+  font-size: 1.4rem;
+  width: 24px;
+  text-align: center;
+}
+
+.sidebar-nav a span {
+  font-weight: 500;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar.collapsed .sidebar-nav a span {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+/* Active & Hover States */
+.sidebar-nav a:hover {
+  background: hsla(var(--primary-glow), 0.15);
+  color: hsl(var(--accent));
+  transform: translateX(4px);
+}
+
+.sidebar-nav a.active {
+  background: var(--gradient-primary);
+  color: white;
+  font-weight: 600;
+  box-shadow: var(--shadow-glow);
+}
+
+.sidebar-nav a.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: hsl(var(--accent));
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* Logout Button */
+.sidebar .logout-btn {
+  margin-top: auto;
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.5rem;
+  background: hsla(0, 70%, 50%, 0.15);
+  color: #ff6b6b;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin-right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.sidebar .logout-btn:hover {
+  background: hsla(0, 70%, 50%, 0.25);
+  transform: translateX(4px);
+}
+
+.sidebar.collapsed .logout-btn span {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+/* Main Content Push */
+.dashboard-main {
+  margin-left: 260px;
+  min-height: 100vh;
+  transition: margin-left 0.4s ease;
+}
+
+@media (max-width: 1200px) {
+  .sidebar {
+    width: 70px;
+  }
+  .sidebar.collapsed {
+    width: 70px;
+  }
+  .dashboard-main {
+    margin-left: 70px;
+  }
+  .sidebar-header .sidebar-logo span,
+  .sidebar-nav a span,
+  .sidebar .logout-btn span {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+  }
+}
+
+/* Mobile: Hide sidebar, show bottom nav */
+@media (max-width: 1200px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .mobile-nav {
+    display: block !important;
+  }
+}
+
+/* Optional: Add overlay when sidebar is open on mobile */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9997;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}

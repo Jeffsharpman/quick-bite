@@ -1,0 +1,259 @@
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px hsl(var(--accent));
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-header {
+    background: rgba(20, 14, 8, 0.85);
+  }
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: hsl(var(--foreground));
+  position: fixed;
+  top: 0.75rem;
+  left: 2rem;
+  z-index: 10000;
+}
+
+.logo-section h1 {
+  font-size: 1.75rem;
+  margin: 0;
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+}
+
+.tagline {
+  font-size: 0.8rem;
+  color: hsl(var(--accent));
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.5rem 0;
+  color: hsl(var(--foreground) / 0.8);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: hsl(var(--accent));
+}
+
+.nav-link.highlight {
+  color: hsl(var(--accent));
+  font-weight: 700;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background: hsl(var(--accent));
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  border: 1px solid hsl(var(--accent));
+  background: transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  color: hsl(var(--accent));
+}
+
+.btn:hover {
+  background: hsl(var(--accent));
+  border-color: hsl(var(--accent));
+  color: white;
+}
+
+.btn-cart {
+  position: relative;
+  background: hsl(var(--primary) / 0.15);
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary));
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: hsl(var(--accent));
+  color: white;
+  font-size: 0.7rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  border-color: hsl(var(--primary));
+  color: white;
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px hsl(var(--primary) / 0.4);
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  display: none;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: hsl(var(--background) / 0.98);
+  backdrop-filter: blur(12px);
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.77, 0, 0.18, 1);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  z-index: 9998;
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: hsl(var(--accent));
+}
+
+.menu-close {
+  background: none;
+  border: none;
+  font-size: 2.5rem;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+}
+
+.mobile-nav-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-nav-links a {
+  font-size: 1.4rem;
+  color: hsl(var(--foreground));
+  text-decoration: none;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.mobile-nav-links a.highlight {
+  color: hsl(var(--accent));
+  font-weight: 700;
+}
+
+@media (max-width: 1200px) {
+  .navbar {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-actions {
+    gap: 1rem;
+  }
+
+  .logo-section {
+    position: static;
+  }
+
+  .header-container {
+    padding: 1rem 2rem;
+  }
+}
+

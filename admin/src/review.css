@@ -1,0 +1,176 @@
+/* ========================================
+    REVIEW CARD STYLING
+   ======================================== */
+
+.review-list {
+    display: grid;
+    /* Use grid for a masonry-like or simple two-column layout on larger screens */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 0;
+}
+
+.review-card {
+    background: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    padding: 1.5rem;
+    border-radius: var(--radius); /* Uses your global 1rem radius */
+    border: 1px solid hsl(var(--border));
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-shadow: var(--shadow-card); /* Soft shadow for depth */
+}
+
+.review-card:hover {
+    border-color: hsl(var(--primary) / 0.5); /* Highlight border on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+    transition: all 0.3s ease;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid hsl(var(--border) / 0.5); /* Subtle separator */
+}
+
+.review-header strong {
+    /* Style for the userName */
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: hsl(var(--primary)); /* Use primary color for the name */
+}
+
+/* Star Rating Styling */
+.review-header > div {
+    /* This targets the style="color: hsl(45 90% 55%);" div */
+    display: flex;
+    align-items: center;
+}
+
+.review-header span {
+    /* This targets the style="color:#ff9800; font-size:1.5rem;" span */
+    /* Ensure the color is consistent if the inline style is used */
+    color: #ff9800 !important; /* Forces a strong orange/yellow color for stars */
+    font-size: 1.75rem !important;
+    line-height: 1;
+}
+
+.review-card p {
+    /* Style for the comment text */
+    font-size: 1rem;
+    line-height: 1.6;
+    color: hsl(var(--card-foreground));
+    margin-top: 0.25rem;
+    flex-grow: 1; /* Pushes the footer to the bottom */
+}
+
+.review-card small {
+    /* Style for the date and order code (footer) */
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: hsl(var(--muted-foreground, #999));
+    border-top: 1px solid hsl(var(--border) / 0.5);
+    padding-top: 0.5rem;
+}
+
+
+/* ========================================
+    ADMIN & STATUS STYLING
+   ======================================== */
+
+.review-header {
+    /* Ensure the header uses flex to align the name and the status/rating group */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid hsl(var(--border) / 0.5);
+}
+
+.rating-status-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* Space between stars and the badge */
+}
+
+.review-color {
+  color: hsl(var(--accent));
+}
+
+.review-color i {
+  font-size: .9rem;
+}
+
+/* Status Badge Styling */
+.status-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-approved {
+    background: hsl(120 70% 40%); /* Green */
+    color: hsl(var(--background));
+}
+
+.status-pending {
+    background: hsl(40 90% 60%); /* Amber/Yellow */
+    color: hsl(var(--background));
+}
+
+/* Admin Actions Buttons */
+.admin-actions {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed hsl(var(--border) / 0.5);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    color: hsl(var(--background));
+}
+
+.btn-action i {
+    font-size: 0.8rem;
+}
+
+.btn-action.approve {
+    background: hsl(120 70% 40%); /* Green */
+}
+
+.btn-action.approve:hover {
+    background: hsl(120 80% 50%);
+}
+
+.btn-action.decline {
+    background: hsl(0 90% 60%); /* Red */
+}
+
+.btn-action.decline:hover {
+    background: hsl(0 100% 70%);
+}
+
+.disabled-link {
+    /* Visual Disabling */
+    opacity: 0.6; /* Gray out the text/button */
+    cursor: not-allowed; /* Change cursor to indicate no action */
+    
+    /* Functional Disabling (Crucial part) */
+    pointer-events: none; /* Prevents all click, hover, and active states */
+}

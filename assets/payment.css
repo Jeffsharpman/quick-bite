@@ -1,0 +1,64 @@
+        .payment-methods-container {
+            max-width: var(--max-width);
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .payment-card {
+            background: hsl(var(--glass-bg));
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 1px solid hsl(var(--border));
+            box-shadow: var(--shadow-card);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-glow);
+        }
+        .payment-card.default {
+            border-color: hsl(var(--primary));
+        }
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .payment-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: hsl(var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .payment-details p {
+            margin: 6px 0;
+            color: hsl(var(--foreground));
+        }
+        .payment-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        /* Reuse btn-sm, btn-edit, etc. from global */
+        .add-payment-form {
+            background: hsl(var(--card));
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 40px;
+        }
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid hsl(var(--border));
+            border-radius: var(--radius);
+            background: hsl(var(--input));
+            color: hsl(var(--foreground));
+        }
+        .hidden {
+            display: none;
+        }

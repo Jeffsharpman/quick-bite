@@ -1,0 +1,392 @@
+/* ========================================
+    ORDER TRACKING PAGE STYLES
+   ======================================== */
+
+.tracking-container {
+    max-width: var(--max-width); /* 1000px from your global styles */
+    margin: 4rem auto;
+    padding: 2rem;
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+}
+
+.tracking-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid hsl(var(--border));
+}
+
+.tracking-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.tracking-header p {
+    font-size: 1rem;
+    color: hsl(var(--primary));
+    font-weight: 600;
+}
+
+.tracking-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* --- Timeline Styling --- */
+.tracking-timeline h3 {
+    margin-bottom: 1.5rem;
+}
+
+.timeline-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 0 1rem;
+    margin-bottom: 2rem;
+}
+
+/* Timeline connecting line (Track) */
+.timeline-steps::before {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 5%;
+    right: 5%;
+    height: 4px;
+    background: hsl(var(--border)); /* Base color for the track */
+    z-index: 1;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    text-align: center;
+}
+
+.step-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: hsl(var(--input)); /* Default icon background */
+    color: hsl(20 8% 40%); /* Default icon color */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    border: 3px solid hsl(var(--border));
+    font-size: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.step-label {
+    font-size: 0.9rem;
+    color: hsl(var(--muted-foreground, #999));
+}
+
+/* State Styling: COMPLETE (Past Steps) */
+.step.complete .step-icon {
+    background: hsl(var(--primary));
+    color: hsl(var(--background)); /* Text/icon color against primary background */
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+}
+
+.step.complete .step-label {
+    color: hsl(var(--card-foreground));
+}
+
+/* Timeline connecting line progress */
+.timeline-steps::after {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 5%;
+    height: 4px;
+    background: var(--gradient-primary); /* Progress color */
+    z-index: 1;
+    width: 0; /* Start with 0 width */
+    transition: width 0.8s ease;
+}
+
+/* This JavaScript logic is needed to dynamically set the width for the progress bar based on the status */
+/* For CSS visualization: If we were using an element for the progress bar, its width would be set dynamically */
+/* For this static example, assume the progress bar width is handled by the JavaScript setting a CSS variable or inline style. */
+
+/* State Styling: ACTIVE (Current Step) */
+.step.active .step-icon {
+    transform: scale(1.15);
+    border-color: hsl(var(--accent));
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.8);
+    background: hsl(var(--accent));
+    color: hsl(var(--background));
+}
+.step.active .step-label {
+    font-weight: 700;
+    color: hsl(var(--accent));
+}
+
+/* --- Details Styling --- */
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    font-size: 1rem;
+}
+
+.details-grid strong {
+    color: hsl(var(--primary));
+    margin-right: 0.5rem;
+}
+
+/* --- Cost Summary Styling --- */
+.cost-summary {
+    background: hsl(var(--glass-bg));
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+}
+
+.cost-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed hsl(var(--border));
+    font-size: 1rem;
+}
+.cost-row:last-of-type {
+    border-bottom: none;
+    margin-top: 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.cost-row.grand-total span:last-child {
+    color: hsl(var(--accent));
+}
+
+.cost-row.discount span:last-child {
+    color: hsl(0 90% 60%); /* Red for discounts */
+}
+
+/* --- Button Styling --- */
+.contact-btn, .cancel-btn {
+    width: 100% ;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.contact-btn {
+    background: hsl(var(--primary));
+    color: hsl(var(--background));
+    margin-right: 1rem;
+}
+
+.cancel-btn {
+    background: hsl(20 8% 20%);
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--border));
+}
+
+.contact-btn:hover {
+    box-shadow: var(--shadow-glow);
+    background: hsl(var(--primary-glow));
+}
+
+.cancel-btn:hover {
+    background: hsl(0 90% 60% / 0.1);
+    color: hsl(0 90% 60%);
+    border-color: hsl(0 90% 60%);
+}
+
+@media (max-width: 768px) {
+    .timeline-steps {
+        flex-wrap: wrap;
+        padding: 0;
+        gap: 0.5rem;
+    }
+    /* Hide the connecting line on small screens */
+    .timeline-steps::before, .timeline-steps::after {
+        display: none;
+    }
+    .step {
+        flex: 1 1 30%; /* Allow wrapping */
+        min-width: 80px;
+    }
+}
+
+
+
+/* ========================================
+    ORDER HISTORY STYLES
+   ======================================== */
+
+.order-history-container {
+    margin-top: 2rem; /* Separate history from current tracker */
+}
+
+.order-history {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    background: hsl(var(--glass-bg));
+    border-radius: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid transparent;
+}
+
+.history-item:hover {
+    background: hsl(var(--card));
+    border-color: hsl(var(--primary) / 0.5);
+    box-shadow: 0 0 15px -5px hsl(var(--primary) / 0.3);
+}
+
+.item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.order-code {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: hsl(var(--primary));
+}
+
+.restaurant-name {
+    font-size: 1rem;
+    color: hsl(var(--card-foreground));
+}
+
+.order-date {
+    font-size: 0.9rem;
+    color: hsl(var(--muted-foreground, #999));
+}
+
+.item-summary {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.item-status {
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: hsl(var(--background));
+}
+
+.item-total {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: hsl(var(--accent));
+}
+
+.history-item i.fa-chevron-right {
+    color: hsl(var(--muted-foreground, #999));
+    font-size: 1rem;
+}
+
+/* Status specific styling (based on your ENUMs) */
+.status-delivered .item-status {
+    background: hsl(120 70% 40%); /* Green for success */
+}
+
+.status-cancelled .item-status {
+    background: hsl(0 90% 60%); /* Red for failure */
+}
+
+/* Add styles for other possible statuses if needed: */
+/*
+.status-pending .item-status { background: hsl(40 90% 60%); } 
+.status-confirmed .item-status { background: hsl(210 60% 50%); } 
+*/
+
+@media (max-width: 600px) {
+    .history-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    .item-summary {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .history-item i.fa-chevron-right {
+        display: none; /* Hide arrow on small screens */
+    }
+}
+
+
+.order-status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-pending {
+    background: hsl(45 90% 55% / 0.2);
+    color: hsl(45 90% 55%);
+}
+
+.status-pending_payment {
+    background: hsl(45 90% 55% / 0.2);
+    color: hsl(45 90% 55%);
+}
+
+.status-preparing {
+    background: hsl(200 80% 55% / 0.2);
+    color: hsl(200 80% 55%);
+}
+
+.status-confirmed {
+    background: hsl(200 80% 55% / 0.2);
+    color: hsl(200 80% 55%);
+}
+
+.status-payment_completed {
+    background: hsl(200 80% 55% / 0.2);
+    color: hsl(200 80% 55%);
+}
+
+.status-ready {
+    background: hsl(140 80% 45% / 0.2);
+    color: hsl(140 80% 45%);
+}
+
+.status-delivered {
+    background: hsl(160 80% 40% / 0.2);
+    color: hsl(160 80% 40%);
+}
+
+.status-out_for_delivery {
+    background: hsl(160 80% 40% / 0.2);
+    color: hsl(160 80% 40%);
+}
+
+.status-cancelled {
+    background: hsl(0 80% 60% / 0.2);
+    color: hsl(0 80% 60%);
+}

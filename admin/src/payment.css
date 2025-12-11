@@ -1,0 +1,78 @@
+/* payments.css */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.stat-card {
+  background: hsl(var(--card));
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  /* display: flex;
+  align-items: center;
+  gap: 1rem; */
+}
+
+.stat-icon {
+  font-size: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,123,255,0.1);
+}
+
+.stat-icon.text-success { background: rgba(40,167,69,0.1); color: #28a745; }
+.stat-icon.text-danger { background: rgba(220,53,69,0.1); color: #dc3545; }
+.stat-icon.text-info { background: rgba(23,162,184,0.1); color: #17a2b8; }
+
+.stat-card h3 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.stat-card p {
+  margin: 0.3rem 0 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.gateway-badge {
+  padding: 0.35rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.gateway-badge.paystack {
+  background: #0061f2;
+  color: white;
+}
+
+.gateway-badge.flutterwave {
+  background: #ff5a5f;
+  color: white;
+}
+
+.gateway-badge.stripe {
+  background: #635bff;
+  color: white;
+}
+
+.order-status {
+  padding: 0.4rem 0.9rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-success { background: #d4edda; color: #155724; }
+.status-pending { background:rgba(255,193,

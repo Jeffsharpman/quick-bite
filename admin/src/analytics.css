@@ -1,0 +1,64 @@
+.analytics-section {
+  margin-top: 2rem;
+  background: hsl(var(--card));
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 0.5rem;
+  background: hsl(var(--accent)/ .4);
+  padding: 0.25rem;
+  border-radius: 8px;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: hsl(var(--card));
+  color: white;
+}
+
+.chart-container {
+  position: relative;
+  height: 400px;
+  margin-bottom: 1.5rem;
+}
+
+.growth-summary {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  padding: 1rem;
+  background: hsl(var(--border));
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.growth-item strong {
+  font-size: 1.5rem;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.growth-item .up { color: #10b981; }
+.growth-item .down { color: #ef4444; }

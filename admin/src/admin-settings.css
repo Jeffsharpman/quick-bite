@@ -1,0 +1,235 @@
+/* ========================================
+   ADMIN SETTINGS PAGE – FULLY BASED ON GLOBAL + DASHBOARD CSS
+   ======================================== */
+
+.settings-form {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Re-use your existing .section-card from dashboard */
+.settings-card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient top bar like stat cards */
+.settings-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.settings-card h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+/* Responsive form grid – same feel as stats */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: hsl(var(--input));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  color: hsl(var(--foreground));
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2);
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+/* Image Upload Preview */
+.image-upload {
+  text-align: center;
+  padding: 1rem;
+  background: hsl(var(--glass-bg));
+  border: 2px dashed hsl(var(--border));
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+}
+
+.image-upload:hover {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--glass-bg) / 0.8);
+}
+
+.image-upload img#logoPreview {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  border: 3px solid hsl(var(--primary-glow) / 0.3);
+  box-shadow: 0 0 20px hsl(var(--primary-glow) / 0.2);
+}
+
+.image-upload input[type="file"] {
+  margin: 0.8rem 0;
+}
+
+.image-upload small {
+  display: block;
+  color: hsl(var(--foreground) / 0.6);
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Toggle Switches Grid */
+.toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+
+.toggle-grid label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.05rem;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  padding: 0.9rem 1rem;
+  background: hsl(var(--input));
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.toggle-grid label:hover {
+  background: hsl(var(--primary) / 0.1);
+  border-color: hsl(var(--primary));
+}
+
+.toggle-grid input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: hsl(var(--primary));
+  cursor: pointer;
+}
+
+/* Save Button – uses your .btn-primary */
+.btn-primary.large {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 3rem auto 1rem;
+  padding: 1.1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+  border: none;
+  border-radius: var(--radius);
+  color: white;
+  box-shadow: var(--shadow-glow);
+  transition: all 0.4s ease;
+}
+
+.btn-primary.large:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px hsl(var(--primary-glow) / 0.4);
+  background-position: right center;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Alerts – reuse dashboard alert style */
+.alert {
+  padding: 1.2rem 1.5rem;
+  border-radius: var(--radius);
+  margin: 1.5rem 0;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid transparent;
+}
+
+.alert.success {
+  background: hsl(120 70% 50% / 0.15);
+  border-color: hsl(120 70% 50% / 0.4);
+  color: hsl(120 70% 80%);
+}
+
+.alert.error {
+  background: hsl(0 80% 60% / 0.15);
+  border-color: hsl(0 80% 60% / 0.4);
+  color: hsl(0 80% 85%);
+}
+
+.alert i {
+  font-size: 1.4rem;
+}
+
+/* Small responsive fix */
+@media (max-width: 768px) {
+  .form-grid,
+  .toggle-grid {
+    {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-card {
+    padding: 1.5rem;
+  }
+
+  .btn-primary.large {
+    max-width: 100%;
+  }
+}

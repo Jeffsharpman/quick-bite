@@ -1,0 +1,13 @@
+/* Dashboard General */
+.dashboard-page { padding: 1rem; }
+.stat-card { background: #f8f9fa; padding: 1rem; margin: 1rem 0; border-radius: 8px; }
+.dish-card, .order-item { background: #fff; border: 1px solid #ddd; padding: 1rem; margin: 1rem 0; border-radius: 8px; }
+form { max-width: 400px; margin: auto; }
+input, select { width: 100%; padding: 0.5rem; margin: 0.5rem 0; }
+button { padding: 0.5rem 1rem; background: #e63946; color: white; border: none; cursor: pointer; }
+.logout-btn { background: #dc3545; }
+
+/* Header/Nav Adjustments */
+.desktop-header .nav-links li a { color: #333; }
+.mobile-nav .nav-link.active a { color: #e63946; }
+
