@@ -24,7 +24,7 @@ $branches = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <div class="hero">
       <!-- Full-size hero image (visible in markup) -->
       <img 
-        src="./uploads/restaurant/cover_693228d1c3e41.jpg" 
+                src="./uploads/restaurant/<?= htmlspecialchars($resultRest['cover_image']) ?>" 
         alt="Delicious food hero background" 
         class="hero-bg-image"
       />
@@ -59,7 +59,7 @@ $branches = $stmt->fetchAll(PDO::FETCH_ASSOC);
           <article class="branch-card">
             <!-- Cover Image -->
             <div class="branch-cover">
-              <img src="uploads/branches/<?= htmlspecialchars($branch['cover_image'] ?? 'default-branch.jpg') ?>" 
+              <img src="./uploads/branches/<?= htmlspecialchars($branch['cover_image'] ?? 'default-branch.jpg') ?>" 
                    alt="<?= htmlspecialchars($branch['branch_name']) ?> branch" 
                    loading="lazy">
               <div class="cover-overlay">

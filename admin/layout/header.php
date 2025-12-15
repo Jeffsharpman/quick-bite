@@ -81,8 +81,7 @@ if ($_SESSION['role'] && in_array($_SESSION['role'], ['branch_manager', 'staff',
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?=$title; ?></title>
-  <link rel="stylesheet" href="../fontawesome-free-6.7.2-web/css/all.css">
-  <link rel="stylesheet" href="./src/global.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">  <link rel="stylesheet" href="./src/global.css">
   <link rel="stylesheet" href="./src/sidebar.css">
   <link rel="stylesheet" href="./src/menu.css">
   <link rel="stylesheet" href="./src/order.css">
@@ -223,6 +222,10 @@ if ($_SESSION['role'] && in_array($_SESSION['role'], ['branch_manager', 'staff',
 
       <li><a href="admin-restaurant-owner.php" class="<?= basename($_SERVER['PHP_SELF']) == 'admin-restaurant-owner.php' ? 'active' : '' ?>">
         <i class="fa fa-user"></i><span>Restaurant Owner</span></a>
+      </li>
+
+      <li><a href="admin-restaurants.php" class="<?= basename($_SERVER['PHP_SELF']) == 'admin-restaurant-owner.php' ? 'active' : '' ?>">
+        <i class="fa fa-user"></i><span>Restaurants</span></a>
       </li>
 
       <li><a href="admin-activity-log.php" class="<?= basename($_SERVER['PHP_SELF']) == 'admin-activity-log.php' ? 'active' : '' ?>">

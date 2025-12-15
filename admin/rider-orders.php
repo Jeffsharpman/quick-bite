@@ -5,10 +5,9 @@ require_once 'layout/header.php';
 $restaurantId = (int)$restaurantId;
 $branchId     = (int)$branchId;
 
-// 1. Get the orders (basic info)
 $stmt = $pdo->prepare("
-    SELECT 
-        o.id            AS order_id,
+    SELECT
+        o.id AS order_id,
         o.order_code,
         o.created_at,
         DATE_FORMAT(o.created_at, '%d %b %Y • %l:%i %p') AS formatted_time,
@@ -16,27 +15,26 @@ $stmt = $pdo->prepare("
         o.total_amount,
         o.rider_id,
         o.payment_method,
-        COALESCE(u.name, 'Walk-in Customer')          AS customer_name,
-        COALESCE(u.phone_number, 'N/A')               AS phone_number,
+        COALESCE(u.name, 'Walk-in Customer') AS customer_name,
+        COALESCE(u.phone_number, 'N/A') AS phone_number,
         COALESCE(CONCAT(a.street, ', ', a.city, ', ', a.state), 'No address') AS full_address
     FROM orders o
-    LEFT JOIN users u     ON u.id = o.user_id
+    LEFT JOIN users u ON u.id = o.user_id
     LEFT JOIN addresses a ON a.id = o.address_id
     WHERE o.restaurant_id = :restaurant_id
-      AND o.branch_id     = :branch_id
-      AND  DATE(o.created_at) = CURRENT_DATE
-      AND O.status IN ('ready', 'out_for_delivery', 'delivered') 
+      AND o.branch_id = :branch_id
+      AND DATE(o.created_at) = CURRENT_DATE
+      AND o.status IN ('ready', 'out_for_delivery', 'delivered')
     ORDER BY o.status
     LIMIT 50
 ");
 
 $stmt->execute([
     ':restaurant_id' => $restaurantId,
-    ':branch_id'     => $branchId
+    ':branch_id' => $branchId
 ]);
 
 $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
 $query = "SELECT COUNT(*) AS t FROM orders  WHERE restaurant_id = $restaurantId AND branch_id = $branchId AND status = 'pending' AND  DATE(created_at) = CURRENT_DATE;";
 $stmt = $pdo->prepare($query);
 $stmt->execute();
@@ -56,9 +54,6 @@ $query = "SELECT COUNT(*) AS t FROM orders  WHERE restaurant_id = $restaurantId 
 $stmt = $pdo->prepare($query);
 $stmt->execute();
 $outForDeliveryCount = $stmt->fetch(PDO::FETCH_ASSOC);
-
-
-
 ?>
   
 <!-- Main Wrapper -->

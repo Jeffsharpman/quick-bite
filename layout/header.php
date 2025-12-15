@@ -15,6 +15,8 @@ if (!isset($_SESSION['restaurantId'])) {
     redirect('index.php');
 }
 
+
+
 $restaurantId = (int)$_SESSION['restaurantId'];
 $userId = (int)$_SESSION['userId'];
 $cartData = calculateCartTotals();
@@ -24,10 +26,10 @@ $websiteLogoPath = 'assets/img/logo.png'; // fallback
 
 // === Get Restaurant Name ===
 try {
-    $stmt = $pdo->prepare("SELECT name FROM restaurants WHERE id = ? LIMIT 1");
+    $stmt = $pdo->prepare("SELECT name, cover_image FROM restaurants WHERE id = ? LIMIT 1");
     $stmt->execute([$restaurantId]);
-    $result = $stmt->fetch(PDO::FETCH_ASSOC);
-    $restaurantName = $result['name'] ?? 'Restaurant';
+    $resultRest = $stmt->fetch(PDO::FETCH_ASSOC);
+    $restaurantName = $resultRest['name'] ?? 'Restaurant';
 } catch (Exception $e) {
     error_log("Header restaurant fetch error: " . $e->getMessage());
     $restaurantName = 'Restaurant';
@@ -84,7 +86,7 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars($title ?? 'QuickBites') ?></title>
    <!-- global -->
-  <link rel="stylesheet" href="fontawesome-free-6.7.2-web/css/all.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
   <link rel="stylesheet" href="assets/global.css" />
   <link rel="stylesheet" href="assets/header.css" />
   <link rel="stylesheet" href="assets/footer.css" />

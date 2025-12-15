@@ -31,7 +31,7 @@ $vatFee = $site['setting_value'];
             <i class="fas fa-shopping-cart"></i>
             <h2>Your cart is empty</h2>
             <p>Browse restaurants and add delicious items!</p>
-            <a href="browse.php" class="btn-primary">Start Ordering</a>
+            <a href="view-restaurant.php" class="btn-primary">Start Ordering</a>
           </div>
         <?php else: ?>
           <div class="cart-items" id="cartItems"></div> 
@@ -43,17 +43,19 @@ $vatFee = $site['setting_value'];
         <h2>Order Summary</h2>
         <div class="summary-rows">
           <div class="summary-row"><span>Subtotal</span><span>₦ <?= $cartData['subtotal'] ?></span></div>
-          <div class="summary-row"><span>Delivery Fee</span><span>₦ <?= $cartData['delivery'] ?></span></div>
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span>₦ <?php echo $cartData['count'] > 0 ? $cartData['delivery'] : '0.00'; ?></span>
+        </div>
           <div class="summary-row"><span>Service Fee (15%)</span><span>₦ <?= $cartData['platform_fee'] ?></span></div>
           <div class="summary-row"><span>Tax (7.5%)</span><span>₦ <?= $cartData['vat'] ?></span></div>
         </div>
         <div class="summary-total">
           <strong>Total</strong>
-          <strong>₦ <?= $cartData['total'] ?></strong>
+          <strong>₦ <?php echo $cartData['count'] > 0 ? $cartData['total'] : '0.00' ?></strong>
         </div>
 
-        <a href="checkout.php" class="checkout-btn <?= $cartData['is_empty'] ? 'disabled' : '' ?>" 
-           <?= $cartData['is_empty'] ? 'onclick="return false;"' : '' ?>>
+        <a href="checkout.php" class="checkout-btn <?= $cartData['count'] > 0 ? '' : 'disabled'?>">
           Proceed to Checkout <i class="fa fa-arrow-right"></i>
         </a>
       </aside>

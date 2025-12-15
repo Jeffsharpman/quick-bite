@@ -6,9 +6,9 @@ $errors = [];
 $success_msg = '';
 
 $query = "SELECT 
-  image_url, bio, preferred_payment_method
+  bio, image_url,	preferred_payment_method
   FROM  customers 
-  WHERE user_id = $id;";
+  WHERE user_id = $userId;";
 $stmt = $pdo->prepare($query);
 $stmt->execute();
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -110,8 +110,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 }
 
-
 ?>
+
 <main class="profile-page">
   <section class="profile-section container">
     <header class="page-header">

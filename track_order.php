@@ -26,10 +26,10 @@ $order = $stmt->fetch(PDO::FETCH_ASSOC);
                             <div class="step-icon"><i class="fas fa-cancel"></i></div>
                             <div class="step-label">Failed</div>
                         </div>
-                    <?php elseif($order['status'] === 'failed'):?>
+                    <?php elseif($order['status'] === 'cancelled'):?>
                         <div class="step pending">
                             <div class="step-icon"><i class="fas fa-trash"></i></div>
-                            <div class="step-label">Failed</div>
+                            <div class="step-label">Cancelled</div>
                         </div>
                     <?php else:?>
                         <?php if ($order['payment_method'] === 'cash_on_delivery'): ?>
@@ -37,7 +37,7 @@ $order = $stmt->fetch(PDO::FETCH_ASSOC);
                                 <div class="step-icon"><i class="fas fa-receipt"></i></div>
                                 <div class="step-label">Order Placed</div>
                             </div>
-
+                            
                             <div class="step confirmed">
                                 <div class="step-icon"><i class="fas fa-check-circle"></i></div>
                                 <div class="step-label">Confirmed</div>
@@ -93,7 +93,7 @@ $order = $stmt->fetch(PDO::FETCH_ASSOC);
                                 <div class="step-label">Delivered</div>
                             </div>
                         <?php endif ?>
-                    <?php endif:?>
+                    <?php endif;?>
                 </div>
             </section>
             
@@ -116,8 +116,8 @@ $order = $stmt->fetch(PDO::FETCH_ASSOC);
             <section class="cost-summary">
                 <h3>Cost Breakdown</h3>
                 <div class="cost-row"><span>Subtotal:</span><span>N <?=$order['total_amount'] ?></span></div>
-                <div class="cost-row"><span>Tax (Taxes are always fun!):</span><span>N <?=$order['tax'] ?></span></div>
-                <div class="cost-row"><span>Service Fee:</span><span>N <?=$order['service_fee'] ?></span></div>
+                <div class="cost-row"><span>Tax:</span><span>N <?=$order['vat'] ?></span></div>
+                <div class="cost-row"><span>Service Fee:</span><span>N <?=$order['platform_fee'] ?></span></div>
                 <div class="cost-row"><span>Delivery Fee:</span><span>N <?=$order['delivery_fee'] ?></span></div>
                 <div class="cost-row discount"><span>Discount Amount:</span><span>- N <?=$order['discount_amount'] ?></span></div>
                 <div class="cost-row grand-total"><span>Grand Total:</span><span>N <?=$order['grand_total'] ?></span></div>

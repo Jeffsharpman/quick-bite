@@ -1,37 +1,29 @@
 <?php
 require_once 'includes/db.php';
 require_once 'includes/config_session.php';
+require_once 'includes/functions.php';
 
-$websiteName = 'QuickBites';
-$websiteLogoPath = './uploads/site/site-logo-693327c1d2844.png';
-$query = "SELECT *
-FROM site_settings WHERE setting_key = 'site_name';";
-$stmt = $pdo->prepare($query);
-$stmt->execute();
-$siteName = $stmt->fetch(PDO::FETCH_ASSOC);
-if ($siteName) {
-  $websiteName = $siteName['setting_value'];
-}
-  
-$query = "SELECT *
-FROM site_settings WHERE setting_key = 'site_logo';";
-$stmt = $pdo->prepare($query);
-$stmt->execute();
-$siteName = $stmt->fetch(PDO::FETCH_ASSOC);
-if ($siteName) {
-  $websiteLogo = $siteName['setting_value'];
-  $websiteLogoPath = 'uploads/site/' . $websiteLogo;
-}
+$websiteDbTitle = getSiteSettings(['restaurant_name']);
+$websiteDbLogoPath = getSiteSettings(['site_logo']);
+$websiteLogoPath = './uploads/site/site-logo.png';
 
-$title = 'Quickbites - All Restaurants';
-if ($siteName) {
-  $title = $websiteName .' - All Restaurants';
-}
+$websiteTitle = trim($websiteDbTitle['restaurant_name'] ?? '') 
+    ? trim($websiteDbTitle['restaurant_name']) . ' - Home' 
+    : 'QuickBite - Home';
 
+$websiteName = trim($websiteDbTitle['restaurant_name'] ?? '') 
+    ? trim($websiteDbTitle['restaurant_name'])
+    : 'QuickBite';
+
+$websiteLogoPath = './uploads/site/'.$websiteDbLogoPath['site_logo'] ?? $websiteLogoPath;
 
 if (isset($_SESSION['restaurantId'])) {
     header('location: view-restaurant.php');
     exit;
+}
+
+if (isAdmin()) {
+    redirect('unauthorized.php');
 }
 
 // Fetch all restaurants
@@ -47,7 +39,7 @@ $query = "SELECT
     closing_hours,
     minimum_order,
     delivery_fee
-FROM restaurants;";
+FROM restaurants WHERE status = 'active';";
 
 $stmt = $pdo->prepare($query);
 $stmt->execute();
@@ -63,10 +55,9 @@ $restaurants = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title><?=$title ?></title>
+  <title><?=$websiteTitle ?></title>
 
-  <link rel="stylesheet" href="fontawesome-free-6.7.2-web/css/all.css" />
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">  
   <!-- global -->
   <link rel="stylesheet" href="assets/global.css" />
   <link rel="stylesheet" href="assets/header.css" />
@@ -85,7 +76,6 @@ $restaurants = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </div>
   </header>
 
-
 <!-- Main Content -->
 <main class="home-page">
 
@@ -94,7 +84,7 @@ $restaurants = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <div class="hero">
       <!-- Full-size hero image (visible in markup) -->
       <img 
-        src="./uploads/site/logo-1765064525.png" 
+        src="./uploads/site/hero-food-delivery.jpg" 
         alt="Delicious food hero background" 
         class="hero-bg-image"
       />

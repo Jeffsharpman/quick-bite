@@ -390,3 +390,7 @@
     background: hsl(0 80% 60% / 0.2);
     color: hsl(0 80% 60%);
 }
+.status-failed {
+    background: hsl(0 80% 60% / 0.2);
+    color: hsl(0 80% 60%);
+}

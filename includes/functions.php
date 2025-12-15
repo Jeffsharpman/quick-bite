@@ -297,7 +297,7 @@ function createOrder(
         $platform_fee     = $cartData['platform_fee_raw'] ?? 0.0;  // ← This replaced service_fee
         $vat              = $cartData['vat_raw'] ?? 0.0;           // ← This replaced tax_raw
         $grand_total      = $cartData['total_raw'] ?? 0.0;
-        $total_amount     = $grand_total;
+        $total_amount     = $cartData['subtotal_raw'];
         $discount_amount  = 0.00;
         $amount_paid      = 0.00;
 

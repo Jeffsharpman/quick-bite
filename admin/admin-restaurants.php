@@ -12,8 +12,7 @@ $stmt->execute();
   <main class="dashboard-page" id="mainContent">
     <section class="container">
       <div class="page-header">
-        <h1>Manage Branches</h1>
-        <a href="admin-add-restaurants.php" class="add-dish-btn"><i class="fas fa-plus"></i> Add Restaurant</a>
+        <h1>Manage Restaurants</h1>
       </div>
 
       <table class="data-table">
@@ -30,8 +29,8 @@ $stmt->execute();
           <!-- PHP loop for branches -->
            <?php while ($rows = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
           <tr>
-            <td><?=$rows['branch_name'] ?></td>
-            <td><?=$rows['address_line1'] ?></td>
+            <td><?=$rows['name'] ?></td>
+            <td><?=$rows['address'] ?></td>
             <td><?=$rows['phone_number'] ?></td>
             <td><span class="order-status status-active"><?php if ($rows['is_active'] === 1) {
               echo 'ACTIVE';
@@ -39,15 +38,13 @@ $stmt->execute();
               echo 'NOT ACTIVE';
             } ?></span></td>
             <td class="table-actions">
-               <a href="delete-address?id=<?= $rows['id'] ?>" 
-                class="btn-sm btn-delete">
-                <i class="fas fa-edit"></i> Edit
-              </a>
-              <a href="delete-restaurant.php?id=<?= $rows['id'] ?>" 
-                class="btn-sm btn-delete" 
-                onclick="return confirm('Delete this restaurant?')">
-                <i class="fas fa-trash"></i> Delete
-              </a>
+                      <!-- Actions: Ban/Unban, Edit, Delete -->
+                      <?php if ($rows['status'] === 'active'): ?>
+                        <a href="ban-restaurant.php?id=<?php echo $rows['id']; ?>&&status=banned" class=" btn-primary btn-danger">Ban</a>
+                      <?php else: ?>
+                        <a href="ban-restaurant.php?id=<?php echo $rows['id']; ?>&&status=active" class="btn btn-primary btn-success">Unban</a>
+                      <?php endif; ?>
+                    
             </td>
           </tr>
           <?php endwhile ?>

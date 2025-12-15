@@ -404,3 +404,17 @@
     margin-top: 0.75rem;
   }
 }
+
+.disabled {
+  pointer-events: none;
+  opacity: 0.6;              
+  cursor: not-allowed;       
+  background-color: #ccc;    
+  color: #666;               
+  border-color: #aaa;        
+}
+
+.disabled:hover {
+  background-color: #ccc;   
+  color: #666;
+}

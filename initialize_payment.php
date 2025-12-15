@@ -108,7 +108,7 @@ createPaymentTransaction([
 ]);
 
 // ============== CALL PAYSTACK API ==============
-$callback_url = "http://" . $_SERVER['HTTP_HOST'] . "/quickbites/verify_payment.php?ref=" . $reference;
+$callback_url = "https://" . $_SERVER['HTTP_HOST'] . "/verify_payment.php?ref=" . $reference;
 
 $payload = [
     "amount"        => $cartData['total_raw'] * 100,   // kobo

@@ -1,9 +1,37 @@
 <?php
 require_once 'includes/functions.php';
 require_once 'includes/config_session.php';
-if (isLoggedIn() && isset($_SESSION['role']) === 'customer') redirect('all-restaurant.php');
-if (isLoggedIn() && isset($_SESSION['role']) && in_array($_SESSION['role'], ['admin', 'rider', 'branch_manager', 'restaurant_owner', 'staff'])) redirect('admin/redirect-page.php');
+
+if (isLoggedIn() && !empty($_SESSION['role'])) {
+    $role = $_SESSION['role'];
+
+    if ($role === 'customer') {
+        redirect('index.php');
+        exit;
+    }
+
+    $staffRoles = ['admin', 'rider', 'branch_manager', 'restaurant_owner', 'staff'];
+    if (in_array($role, $staffRoles)) {
+        redirect('admin/redirect-page.php');
+        exit;
+    }
+}
+
 require_once 'includes/db.php';
+
+$websiteTitle = getSiteSettings(['restaurant_name']);
+$websiteLogoUrl = getSiteSettings(['site_logo']);
+$websiteLogoPath = './uploads/site/site-logo.png';
+
+$websiteTitle = trim($websiteTitle['restaurant_name'] ?? '') 
+    ? trim($websiteTitle['restaurant_name']) . ' - Home' 
+    : 'QuickBite - Home';
+
+$websiteName = trim($websiteTitle['restaurant_name'] ?? '') 
+    ? trim($websiteTitle['restaurant_name'])
+    : 'QuickBite';
+
+$websiteLogoPath = $websiteLogoUrl['site_logo'] ?? $websiteLogoPath;
 
 $oldEmail = '';
 $error = [];
@@ -98,9 +126,9 @@ if ($result) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QuickBite - Restaurant Login</title>
-  <link rel="stylesheet" href="fontawesome-free-6.7.2-web/css/all.css">
-  <link rel="stylesheet" href="assets/global.css"> <!-- Your main global styles -->
+  <title><?= $websiteTitle ?></title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">  
+<link rel="stylesheet" href="assets/global.css"> <!-- Your main global styles -->
   <link rel="stylesheet" href="assets/login.css">
 </head>
 
@@ -109,7 +137,7 @@ if ($result) {
   <main class="login-page">
     <div class="login-container">
       <div class="login-header">
-        <h1>QuickBite Login</h1>
+        <h1><?= $websiteName ?> Login</h1>
         <p>Welcome back!</p>
       </div>
 
@@ -141,7 +169,7 @@ if ($result) {
       
 
       <p class="signup-link">
-        New to QuickBite? <a href="signup.php">Create an account</a>
+        New to <?= $websiteName ?>? <a href="signup.php">Create an account</a>
       </p>
     </div>
   </main>

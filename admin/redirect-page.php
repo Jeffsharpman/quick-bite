@@ -1,6 +1,6 @@
 <?php
 require_once '../includes/config_session.php';
-
+print_r($_SESSION);
 if (isset($_SESSION['userId']) && $_SESSION['role'] === 'admin') {
   header('Location:  admin-dashboard.php');
   exit;

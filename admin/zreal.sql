@@ -34,6 +34,7 @@ CREATE TABLE restaurants (
     description TEXT,
     address VARCHAR(255),
     phone_number VARCHAR(50),
+    status ENUM('active', 'pending', 'banned') DEFAULT 'pending',
     logo VARCHAR(255) DEFAULT 'default-logo.jpg',
     cover_image TEXT DEFAULT 'default-restaurant.jpg',
     opening_hours TIME,
@@ -226,14 +227,25 @@ CREATE TABLE reviews (
 CREATE TABLE addons (
     id INT AUTO_INCREMENT PRIMARY KEY,
     restaurant_id INT NOT NULL,
+    category_id INT,
     name VARCHAR(255) NOT NULL,
+    description TEXT,
     price DECIMAL(10, 2) NOT NULL,
-    image TEXT DEFAULT 'default-addon.jpg',
+    image TEXT DEFAULT 'default-menu.jpg',
+    ingredients TEXT,
+    allergens TEXT,
+    active TINYINT(1) DEFAULT 1,
+    delivery_time VARCHAR(20) DEFAULT '25-35 min',
+    veg TINYINT(1) DEFAULT 1,
+    trending TINYINT(1) DEFAULT 0,
+    popular TINYINT(1) DEFAULT 0,
+    favorite TINYINT(1) DEFAULT 0,
     branch_id INT DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (branch_id) REFERENCES branches(id) ON DELETE SET NULL,
-    FOREIGN KEY (restaurant_id) REFERENCES restaurants(id) ON DELETE CASCADE
+    FOREIGN KEY (restaurant_id) REFERENCES restaurants(id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL,
+    FOREIGN KEY (branch_id) REFERENCES branches(id) ON DELETE SET NULL
 );
 
 CREATE TABLE menu_addons (

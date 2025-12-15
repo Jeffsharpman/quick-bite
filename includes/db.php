@@ -1,9 +1,9 @@
 <?php
 
 $host = "localhost";
-$dbname = "quickgrab";
-$dbusername = "root";
-$dbpassword = "";
+$dbname = "u757089772_quickgrab";
+$dbusername = "u757089772_oy";
+$dbpassword = "QWertypad12@";
 
 try {
     

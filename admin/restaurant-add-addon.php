@@ -1,153 +1,205 @@
 <?php
-$title = 'QuickBite - Restaurant Add Extra';
-require_once 'layout/header.php'; // Assumes $pdo is available here
+$title = 'QuickBite - Restaurant Add Dish';
+require_once 'layout/header.php';
 
-$errors = [];
-$success = false;
+// Fetch categories
+$categories = [];
+$error_msg = '';
+$success_msg = '';
 
-// --- Handle Form Submission ---
+try {
+    $stmt = $pdo->prepare("SELECT id, name FROM categories WHERE restaurant_id = ? ORDER BY name");
+    $stmt->execute([$restaurantId]);
+    $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (Exception $e) {
+    $error_msg = "Failed to load categories.";
+}
+
+// Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // 1. Sanitize and Collect Input
-    $name = trim($_POST['addon-name'] ?? '');
-    $price = trim($_POST['addon-price'] ?? '');
-    // branch_id is optional and can be NULL
-    $branchId = !empty($_POST['branch-id']) ? (int)$_POST['branch-id'] : null;
 
-    // 2. Validation
-    
-    // Validate Name
-    if (empty($name)) {
-        $errors['name'] = 'Extra Name is required.';
-    } elseif (strlen($name) > 255) {
-        $errors['name'] = 'Extra Name cannot exceed 255 characters.';
+    $name        = trim($_POST['dish_name'] ?? '');
+    $description = trim($_POST['dish_desc'] ?? '');
+    $price       = floatval($_POST['dish_price'] ?? 0);
+    $categoryId  = $_POST['dish_category'] ?? '';
+    $imageUrl    = '';
+
+    // Validation
+    if (empty($name) || strlen($name) > 255) {
+        $error_msg = "Dish name is required and must be under 255 characters.";
+    }
+    elseif (empty($description)) {
+        $error_msg = "Description is required.";
+    }
+    elseif ($price <= 0 || $price > 99999999.99) {
+        $error_msg = "Please enter a valid price.";
+    }
+    elseif (empty($categoryId) || !is_numeric($categoryId)) {
+        $error_msg = "Please select a valid category.";
+    }
+    else {
+        // Verify category belongs to this restaurant
+        $check = $pdo->prepare("SELECT id FROM categories WHERE id = ? AND restaurant_id = ?");
+        $check->execute([$categoryId, $restaurantId]);
+        if ($check->rowCount() === 0) {
+            $error_msg = "Invalid category selected.";
+        }
     }
 
-    // Validate Price
-    // Check if price is provided and is a valid positive number
-    if (empty($price) || !is_numeric($price) || (float)$price < 0) {
-        $errors['price'] = 'Price is required and must be a non-negative number.';
-    }
+    // If no validation error so far, proceed with image + DB insert
+    if (empty($error_msg)) {
 
-    // Validate Branch ID (if provided)
-    if ($branchId !== null && $branchId <= 0) {
-        // Simple check to ensure a positive integer if provided
-        $errors['branch'] = 'Invalid Branch ID.';
-        $branchId = null; // Reset to null if invalid
-    }
-    
-    // Note: The Foreign Key constraint check for `restaurant_id` and `branch_id`
-    // is handled by the database in the `try...catch` block.
+        // Handle Image Upload
+        if (isset($_FILES['dish_image']) && $_FILES['dish_image']['error'] === UPLOAD_ERR_OK) {
+            $file = $_FILES['dish_image'];
+            $allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+            $maxSize = 5 * 1024 * 1024; // 5MB
 
-    // 3. Database Insertion
-    if (empty($errors)) {
-        try {
-            $query = "INSERT INTO addons (restaurant_id, name, price, branch_id)
-                      VALUES (:restaurant_id, :name, :price, :branch_id);";
-            
-            $stmt = $pdo->prepare($query);
-
-            // Bind parameters
-            $stmt->bindParam(':restaurant_id', $restaurantId, PDO::PARAM_INT);
-            $stmt->bindParam(':name', $name, PDO::PARAM_STR);
-            
-            // Convert price to float for correct binding
-            $floatPrice = (float)$price;
-            $stmt->bindParam(':price', $floatPrice, PDO::PARAM_STR); // DECIMAL is usually bound as STR
-            
-            // Bind branch_id, allowing for NULL
-            if ($branchId === null) {
-                $stmt->bindValue(':branch_id', null, PDO::PARAM_NULL);
-            } else {
-                $stmt->bindParam(':branch_id', $branchId, PDO::PARAM_INT);
+            if ($file['size'] > $maxSize) {
+                $error_msg = "Image must be less than 5MB.";
             }
-            
-            $stmt->execute();
+            elseif (!in_array($file['type'], $allowed)) {
+                $error_msg = "Only JPG, PNG, and WebP images are allowed.";
+            }
+            else {
+                $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+                $filename = 'dish_' . time() . '_' . rand(1000, 9999) . '.' . $ext;
+                $uploadDir = '../uploads/dishes/';
 
-            $success = true; // Set success flag
+                if (!is_dir($uploadDir)) {
+                    mkdir($uploadDir, 0755, true);
+                }
 
-            // Redirect after successful POST to prevent resubmission
-            // You might redirect to a list page or the same page with a success message
-            header('Location: restaurant-addons.php?success=1');
-            exit;
+                $uploadPath = $uploadDir . $filename;
 
-        } catch (PDOException $e) {
-            // Handle database errors (e.g., Foreign Key violation)
-            // Log the error for production, show a generic message to the user
-            error_log('Addon Insertion Error: ' . $e->getMessage());
-            $errors['db'] = 'A database error occurred. Please ensure the Branch ID is correct.';
+                if (move_uploaded_file($file['tmp_name'], $uploadPath)) {
+                    $imageUrl = $filename;
+                } else {
+                    $error_msg = "Failed to upload image.";
+                }
+            }
+        }
+
+        // Final insert if no error
+        if (empty($error_msg)) {
+            try {
+                $sql = "INSERT INTO addons 
+                        (restaurant_id, branch_id, category_id, name, description, price, image, active, veg, created_at) 
+                        VALUES 
+                        (?, ?, ?, ?, ?, ?, ?, 1, 1, NOW())";
+
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute([
+                    $restaurantId,
+                    $branchId,
+                    $categoryId,
+                    $name,
+                    $description,
+                    $price,
+                    $filename
+                ]);
+
+                $_SESSION['success'] = "Addon added successfully!";
+                header("Location: restaurant-addons.php");
+                exit;
+
+            } catch (PDOException $e) {
+                error_log("Dish insert error: " . $e->getMessage());
+                $error_msg = "Failed to add dish. Please try again.";
+            }
         }
     }
 }
-// --- End Form Submission ---
+
+// Show session success message if redirected back
+if (isset($_SESSION['success'])) {
+    $success_msg = $_SESSION['success'];
+    unset($_SESSION['success']);
+}
 ?>
 
 <div class="dashboard-wrapper">
     <main class="dashboard-page" id="mainContent">
         <div class="add-dish-container">
             <div class="page-header">
-                <h1>Add New Menu Extra/Addon</h1>
-                <p>Create options like "Extra Cheese" or "Add Bacon" for your menu items.</p>
+                <h1>Add New Addon</h1>
+                <p>Expand your menu and attract more customers</p>
             </div>
 
-            <?php if ($success): ?>
-            <div class="alert alert-success success-message" id="successMessage">
-                <i class="fas fa-check-circle"></i> Extra **<?php echo htmlspecialchars($name); ?>** added successfully!
-            </div>
+            <!-- Success Message -->
+            <?php if ($success_msg): ?>
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i> <?= htmlspecialchars($success_msg) ?>
+                </div>
             <?php endif; ?>
 
-            <?php if (!empty($errors)): ?>
-            <div class="alert alert-danger error-message">
-                <i class="fas fa-exclamation-triangle"></i> Please correct the following errors:
-                <ul>
-                    <?php foreach ($errors as $error): ?>
-                        <li><?php echo htmlspecialchars($error); ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
+            <!-- Error Message -->
+            <?php if ($error_msg): ?>
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle"></i> <?= htmlspecialchars($error_msg) ?>
+                </div>
             <?php endif; ?>
 
-            <form id="add-addon-form" method="POST">
-                
+            <?php if (empty($categories)): ?>
+                <div class="alert alert-warning">
+                    <strong>No categories found!</strong><br>
+                    You need to <a href="staff-categories.php">create a category</a> before adding dishes.
+                </div>
+            <?php else: ?>
+
+            <form method="POST" enctype="multipart/form-data" class="mt-4">
                 <div class="form-group">
-                    <label for="addon-name">Extra Name</label>
-                    <input name="addon-name" type="text" id="addon-name" 
-                           placeholder="e.g., Extra Cheese, Add Avocado" 
-                           value="<?php echo htmlspecialchars($name ?? ''); ?>" 
-                           required 
-                           class="<?php echo isset($errors['name']) ? 'input-error' : ''; ?>">
-                    <i class="fas fa-tag"></i>
-                    <?php if (isset($errors['name'])): ?><div class="error-text"><?php echo htmlspecialchars($errors['name']); ?></div><?php endif; ?>
+                    <label for="dish_name">Dish Name <span class="text-danger">*</span></label>
+                    <input type="text" name="dish_name" id="dish_name" class="form-control" 
+                           value="<?= htmlspecialchars($_POST['dish_name'] ?? '') ?>" 
+                           placeholder="e.g., Pepperoni Pizza" maxlength="255" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="addon-price">Price ($)</label>
-                    <input name="addon-price" type="number" step="0.01" id="addon-price" 
-                           placeholder="e.g., 1.50"
-                           value="<?php echo htmlspecialchars($price ?? ''); ?>"
-                           required
-                           class="<?php echo isset($errors['price']) ? 'input-error' : ''; ?>">
-                    <i class="fas fa-dollar-sign"></i>
-                    <?php if (isset($errors['price'])): ?><div class="error-text"><?php echo htmlspecialchars($errors['price']); ?></div><?php endif; ?>
+                    <label for="dish_desc">Description <span class="text-danger">*</span></label>
+                    <textarea name="dish_desc" id="dish_desc" rows="4" class="form-control" 
+                              placeholder="Describe your delicious dish..." required><?= htmlspecialchars($_POST['dish_desc'] ?? '') ?></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label for="branch-id">Branch ID (Optional)</label>
-                    <input name="branch-id" type="number" id="branch-id" 
-                           placeholder="Enter Branch ID if specific (Leave blank for all branches)"
-                           value="<?php echo htmlspecialchars($_POST['branch-id'] ?? ''); ?>"
-                           class="<?php echo isset($errors['branch']) ? 'input-error' : ''; ?>">
-                    <i class="fas fa-code-branch"></i>
-                    <small class="form-text text-muted">Leave blank if the extra applies to all restaurant branches.</small>
-                    <?php if (isset($errors['branch'])): ?><div class="error-text"><?php echo htmlspecialchars($errors['branch']); ?></div><?php endif; ?>
+                    <label for="dish_price">Price (₦) <span class="text-danger">*</span></label>
+                    <input type="number" name="dish_price" id="dish_price" step="0.01" min="1" 
+                           class="form-control" value="<?= htmlspecialchars($_POST['dish_price'] ?? '') ?>" 
+                           placeholder="2500" required>
                 </div>
 
-                <button type="submit" class="btn-primary" id="submitBtn">
-                    <span class="btn-text"><i class="fas fa-plus-circle"></i> Add Extra</span>
-                    <i class="fas fa-spinner fa-spin spinner"></i>
-                </button>
+                <div class="form-group">
+                    <label for="dish_category">Category <span class="text-danger">*</span></label>
+                    <select name="dish_category" id="dish_category" class="form-control" required>
+                        <option value="">-- Select Category --</option>
+                        <?php foreach ($categories as $cat): ?>
+                            <option value="<?= $cat['id'] ?>" 
+                                <?= (isset($_POST['dish_category']) && $_POST['dish_category'] == $cat['id']) ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($cat['name']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dish_image">Dish Image (Optional)</label>
+                    <input type="file" name="dish_image" id="dish_image" class="form-control" 
+                           accept="image/jpeg,image/jpg,image/png,image/webp">
+                    <small class="text-muted">Max 5MB. JPG, PNG, WebP allowed.</small>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus-circle"></i> Add Addon
+                    </button>
+                    <a href="restaurant-menu.php" class="btn-secondary ml-3">
+                        <i class="fas fa-arrow-left"></i> Back to Menu
+                    </a>
+                </div>
             </form>
 
-            </div>
+            <?php endif; ?>
+        </div>
     </main>
 </div>
 

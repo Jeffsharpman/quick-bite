@@ -1,9 +1,37 @@
 <?php 
 require_once 'includes/functions.php';
 require_once 'includes/config_session.php';
-if (isLoggedIn() && isset($_SESSION['role']) === 'customer') redirect('all-restaurant.php');
-if (isLoggedIn() && isset($_SESSION['role']) && in_array($_SESSION['role'], ['admin', 'rider', 'branch_manager', 'restaurant_owner', 'staff'])) redirect('admin/redirect-page.php');
+
+if (isLoggedIn() && !empty($_SESSION['role'])) {
+    $role = $_SESSION['role'];
+
+    if ($role === 'customer') {
+        redirect('index.php');
+        exit;
+    }
+
+    $staffRoles = ['admin', 'rider', 'branch_manager', 'restaurant_owner', 'staff'];
+    if (in_array($role, $staffRoles)) {
+        redirect('admin/redirect-page.php');
+        exit;
+    }
+}
+
 require_once 'includes/db.php';
+
+$websiteTitle = getSiteSettings(['restaurant_name']);
+$websiteLogoUrl = getSiteSettings(['site_logo']);
+$websiteLogoPath = './uploads/site/site-logo.png';
+
+$websiteTitle = trim($websiteTitle['restaurant_name'] ?? '') 
+    ? trim($websiteTitle['restaurant_name']) . ' - Signup' 
+    : 'QuickBite - Signup';
+
+$websiteName = trim($websiteTitle['restaurant_name'] ?? '') 
+    ? trim($websiteTitle['restaurant_name'])
+    : 'QuickBite';
+
+$websiteLogoPath = $websiteLogoUrl['site_logo'] ?? $websiteLogoPath;
 
 $oldName = $oldEmail = $oldAddress = $oldPhoneNumber = '';
 $error = [];
@@ -110,8 +138,8 @@ if ($_POST) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QuickBite - Restaurant Signup</title>
-  <link rel="stylesheet" href="fontawesome-free-6.7.2-web/css/all.css">
+  <title><?= $websiteTitle ?></title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
   <link rel="stylesheet" href="assets/global.css"> <!-- Your main global styles -->
   <link rel="stylesheet" href="assets/signup.css">
 </head>
@@ -121,8 +149,8 @@ if ($_POST) {
   <main class="signup-page">
     <div class="signup-container">
       <div class="signup-header">
-        <h1>QuickBite Signup</h1>
-        <p>Join QuickBite for QuickBites</p>
+        <h1><?= $websiteName ?> Signup</h1>
+        <p>Join <?= $websiteName ?> for QuickBites</p>
       </div>
       <?php if(isset($_SESSION['error'])): ?>
       <div class="alert alert-error"><?=$_SESSION['error'][0] ?></div>
